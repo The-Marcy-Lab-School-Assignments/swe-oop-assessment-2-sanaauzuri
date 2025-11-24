@@ -19,7 +19,7 @@ Provide a code snippet to illustrate _encapsulation_.
 
 ## Response 2
 
----
+`Encapsulation` refers to access.
 
 ## Question 2
 
@@ -52,7 +52,8 @@ console.log(counterB.count);
 
 ## Response 2
 
----
+The `this` keyword refers to the `object` being created. In the code snippet, this refers to the object that is an `instance of` the Counter `class`.
+
 
 ## Question 3
 
@@ -60,7 +61,28 @@ In your own words, explain what **polymorphism** means in OOP. Provide an exampl
 
 ## Response 3
 
----
+Polymorphism in OOP is when a `method` can have different `functionality` across classes or objects.  An example is provided below:
+
+```js
+class Glasses {
+  constructor (color, frameType) {
+    this.color = color
+    this.frameType = frameType
+  }
+  purpose {
+    These `${this.color} glasses help me read 📖!`
+  }
+}
+class Sunglasses extends Glasses {
+  constructor (color, frameType) {
+    super((color, frameType)) 
+  }
+  purpose {
+    These `${this.color} glasses protect me from the sun 🌞!`
+  }
+}
+```
+This example shows polymorphism through the purpose `method`. The `Sunglasses` class `inherits` the method from the `Glasses` class but implements the method differently.
 
 ## Question 4
 
@@ -71,3 +93,47 @@ You're building a game where players can raise different digital pets: Cats, Dog
 **Part B:** Explain one advantage of using inheritance here instead of creating three completely separate classes.
 
 ## Response 4
+
+**Part A:**
+
+To organize these classes using inheritance, I’d start by making a `superclass` called Pet and `extend` the Pet superclass to subclasses named Cat, Dog, and Bird which allows these subclasses to use the `properties` and `methods` of the Pet superclass. The superclass consists of a `constructor` that has three `arguments`:  name, energyLevel, and happinessLevel.  The superclass Pet also has a `method` that describes each pet’s ability (canSleep).  Each subclass will also use this method to describe each pet's specific ability. Below is a visual of how this may look:
+
+```js
+class Pet {
+  constructor(name, energyLevel, happinessLevel) {
+    this.name = name
+    this.energyLevel = energyLevel
+    this. happinessLevel = happinessLevel
+  }
+  describeAbility () {
+    return `${this.name} has the ability to sleep 🛏️.`
+  }
+}
+  class Dog extends Pet {
+    constructor(name, energyLevel, happinessLevel) {
+      super(name, energyLevel, happinessLevel)
+  }
+  describeAbility () {
+    return `${this.name} has the ability to hunt 🎯.`
+  }
+}
+  class Cat extends Pet {
+   constructor(name, energyLevel, happinessLevel) {
+    super(name, energyLevel, happinessLevel)
+  }
+  describeAbility () {
+    return `${this.name} has the ability to chase 🐁.`
+  }
+}
+  class Bird extends Pet {
+   constructor(name, energyLevel, happinessLevel) {
+    super(name, energyLevel, happinessLevel)
+  }
+  describeAbility () {
+    return `${this.name} has the ability to fly 🦅.`
+  }
+}
+```
+**Part B:**
+
+Using inheritance here instead of creating three completely seperate classes is more concise and easier to comprehend.
